@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format follows
   checks, CI, Lint and Release workflows, Renovate, and project docs following
   [esphome-ai-coding-rules](https://github.com/romkey/esphome-ai-coding-rules).
 - Safe-mode button, esphome-lib restart button, and ESPHome project version.
+- Docs: the Home Assistant template sensor that supplies the 5-day forecast.
 
 ### Changed
 

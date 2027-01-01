@@ -72,7 +72,7 @@ to make a few changes to and will contribute back when I have time to review the
 ESPHome 2026.7.0 added [native support for the reTerminal E1004's 13.3" display](https://github.com/esphome/esphome/pull/16706)
 (`epaper_spi` model `Seeed-reTerminal-E1004`), so `reterminal-e1004.yaml` uses the stock component.
 
-The weather comes from a Home Assistant sensor, `sensor.weather_forecast_5_day`, whose `forecast` attribute holds JSON like `{"f": [{"d":"Sun","c":"cloudy","h":65,"l":58}, ...]}`. HA 2024.3+ removed the weather entity's forecast attribute, so this is a template sensor that calls `weather.get_forecasts`.
+The weather comes from a Home Assistant sensor, `sensor.weather_forecast_5_day`, whose `forecast` attribute holds JSON like `{"f": [{"d":"Sun","c":"cloudy","h":65,"l":58}, ...]}`. HA 2024.3+ removed the weather entity's forecast attribute, so this is a template sensor that calls `weather.get_forecasts`; [docs/configuration.md](docs/configuration.md#home-assistant-forecast-sensor) has the configuration to add to Home Assistant.
 
 ### Case
 

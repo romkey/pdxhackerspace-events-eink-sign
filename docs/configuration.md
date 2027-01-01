@@ -15,7 +15,8 @@ Has no UI. A UI package draws the data by extending three no-op scripts:
 **Requires:** `wifi:`, `api:` (Home Assistant time and weather), PSRAM or
 enough RAM for a 50 KB response, and a Home Assistant sensor whose `forecast`
 attribute is JSON shaped `{"f": [{"d":"Sun","c":"cloudy","h":65,"l":58}, ...]}`
-(up to 5 days; `c` is an HA weather condition).
+(up to 5 days; `c` is an HA weather condition). See
+[Home Assistant forecast sensor](#home-assistant-forecast-sensor) to create it.
 
 Ids other actions can use: `events_update` (script), `events_force_refresh`
 (bool global), `events_list` and `events_last_updated` (text sensors),
@@ -39,6 +40,60 @@ Ids other actions can use: `events_update` (script), `events_force_refresh`
 packages:
   events: github://romkey/pdxhackerspace-events-eink-sign/packages/events.yaml@v0.1.0
 ```
+
+### Home Assistant forecast sensor
+
+Home Assistant no longer exposes forecasts as a weather entity attribute, so
+create the sensor with a template that calls `weather.get_forecasts`. Add this
+to Home Assistant's `configuration.yaml` (only the list item if you already
+have a `template:` section), replacing `weather.home` in both places with your
+weather entity:
+
+```yaml
+template:
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: event_template_reloaded
+      - trigger: time_pattern
+        minutes: /30
+    actions:
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.home
+        data:
+          type: daily
+        response_variable: wx
+    sensor:
+      - name: "Weather Forecast 5 Day"
+        unique_id: weather_forecast_5_day
+        state: "{{ now().isoformat() }}"
+        attributes:
+          forecast: >
+            {% set ns = namespace(days=[]) %}
+            {% for d in wx['weather.home'].forecast[:5] %}
+              {% set hi = d.temperature | round | int %}
+              {% set lo = d.get('templow', hi) | round(0, default=hi) | int %}
+              {% set ns.days = ns.days + [{
+                'd': as_timestamp(d.datetime) | timestamp_custom('%a'),
+                'c': d.condition, 'h': hi, 'l': lo}] %}
+            {% endfor %}
+            {{ {'f': ns.days} | to_json }}
+```
+
+The weather entity must provide **daily** forecasts. For one that only has
+hourly or twice-daily forecasts, use a different entity or adapt the template.
+If a day has no low temperature, the high is shown for both.
+
+Restart Home Assistant, then check in **Developer Tools > States** that
+`sensor.weather_forecast_5_day` has a `forecast` attribute. If your sensor has
+a different entity id, set `events_weather_entity`.
+
+The panel picks up new weather at the next `events_update_interval`; press
+**Refresh Events** to redraw it now. The device log shows a line per day, low
+temperature first (`day Tue cond rainy 41/48`). `forecast JSON parse failed`
+means the attribute is missing or malformed.
 
 ## `packages/events-ui-800x480.yaml` and `packages/events-ui-1600x1200.yaml`
 
