@@ -14,8 +14,6 @@ reTerminals add an SHT4x at I2C 0x44.
 - `packages/events-ui-800x480.yaml`, `events-ui-1600x1200.yaml`: LVGL
   layouts; `!extend` the render scripts.
 - `packages/battery.yaml`: LiPo voltage + level.
-- `components/epaper_spi/`: fork of ESPHome's epaper_spi with the T133A01
-  13.3" controller (esphome#13860) and hardware rotation. EE02 only.
 - `examples/*.yaml`: the four devices; all board/pin choices.
 - `examples/common/base.yaml`: project, network, security, recovery,
   esphome-lib packages.

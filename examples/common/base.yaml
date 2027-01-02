@@ -11,6 +11,9 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
+  # First release with OTA encryption. The 13.3" panels also need 2026.8.0 or
+  # later: https://github.com/esphome/esphome/issues/17668
+  min_version: 2026.9.0
   project:
     name: romkey.pdxhackerspace-events-eink-sign
     version: ${project_version}

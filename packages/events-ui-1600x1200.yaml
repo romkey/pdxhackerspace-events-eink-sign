@@ -167,7 +167,7 @@ image:
     type: grayscale
 
 # Native panel is 1200x1600 portrait. Landscape layout uses LVGL rotation: 90
-# (hardware rotation via epaper_spi set_rotation; see components/epaper_spi).
+# (epaper_spi rotates in hardware).
 
 lvgl:
   id: lvgl_ui
