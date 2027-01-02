@@ -168,16 +168,3 @@ packages:
           battery_adc_pin: GPIO1
           battery_enable_pin: GPIO21
 ```
-
-## `components/epaper_spi`
-
-ESPHome's `epaper_spi` display with the T133A01 13.3" Spectra6 controller
-from [esphome/esphome#13860](https://github.com/esphome/esphome/pull/13860)
-(model `Seeed-ee02-color-13.3`) and LVGL hardware rotation. It replaces the
-built-in component, so only use it where you need that model.
-
-```yaml
-external_components:
-  - source: github://romkey/pdxhackerspace-events-eink-sign@v0.1.0
-    components: [epaper_spi]
-```

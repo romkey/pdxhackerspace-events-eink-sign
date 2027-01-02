@@ -25,7 +25,6 @@ generalize this or offer support to anyone trying to use it.
 | `packages/events-ui-800x480.yaml` | LVGL layout for 800x480 panels (7.3") |
 | `packages/events-ui-1600x1200.yaml` | LVGL layout for 1200x1600 panels (13.3") rotated to landscape |
 | `packages/battery.yaml` | LiPo battery voltage and approximate level |
-| `components/epaper_spi/` | ESPHome's `epaper_spi` plus the 13.3" T133A01 controller and LVGL hardware rotation, for the EE02 |
 | `examples/reterminal.yaml` | reTerminal E1002, 7.3" |
 | `examples/reterminal-e1004.yaml` | reTerminal E1004, 13.3" |
 | `examples/seeed-spectra6.yaml` | EE04 + 7.3" Spectra6 |
@@ -57,7 +56,7 @@ I can **hear** the EE02 update the display. I think the inductors on the board a
 | reTerminal E1002 | `7.3in-spectra-e6` | GPIO7 / GPIO9 | GPIO10 | GPIO11 | GPIO12 | GPIO13 | GPIO3, 4, 5 | GPIO6 | GPIO1 / GPIO21 |
 | reTerminal E1004 | `Seeed-reTerminal-E1004` | GPIO7 / GPIO9 | (model default) | | | | GPIO3, 4, 5 | GPIO48 | GPIO1 / GPIO21 |
 | EE04 | `7.3in-spectra-e6` | GPIO7 / GPIO9 | GPIO44 | GPIO10 | GPIO38 | GPIO4 | GPIO5, 2, 3 | GPIO6 | GPIO1 / GPIO21 |
-| EE02 | `Seeed-ee02-color-13.3` | GPIO7 / GPIO9 | (model default) | | | | GPIO2, 3, 5 | | |
+| EE02 | `t133a01` | GPIO7 / GPIO9 | GPIO44, GPIO41 | GPIO10 | GPIO38 | GPIO4 | GPIO2, 3, 5 | | |
 
 The reTerminals also have an SHT4x temperature/humidity sensor at I2C 0x44 (SDA GPIO19, SCL GPIO20) and a buzzer on GPIO45.
 
@@ -65,12 +64,10 @@ Datasheet: [13.3" Spectra6 module](datasheets/13.3_E6_eInk_Display_module_Datash
 
 ### Firmware
 
-All are running firmware built with [ESPHome](https://esphome.io) using LVGL. ESPHome has integrated support for the 7.3" ePaper display
-and an [outstanding PR for the 13.3" display](https://github.com/esphome/esphome/pull/13860), which I had
-to make a few changes to and will contribute back when I have time to review them. That's `components/epaper_spi/`, used by the EE02.
-
-ESPHome 2026.7.0 added [native support for the reTerminal E1004's 13.3" display](https://github.com/esphome/esphome/pull/16706)
-(`epaper_spi` model `Seeed-reTerminal-E1004`), so `reterminal-e1004.yaml` uses the stock component.
+All are running firmware built with [ESPHome](https://esphome.io) using LVGL, with ESPHome's own `epaper_spi` display component.
+The examples need ESPHome 2026.9.0 or later, the first release with encrypted OTA updates. It also has [support for the 13.3" displays' T133A01 controller](https://github.com/esphome/esphome/pull/16706)
+and the fix for [a hang while updating those panels](https://github.com/esphome/esphome/issues/17668).
+ESPHome has a preset for the reTerminal E1004 but not for the EE02, so `seeed-spectra6-13.yaml` sets the panel size and pins itself.
 
 The weather comes from a Home Assistant sensor, `sensor.weather_forecast_5_day`, whose `forecast` attribute holds JSON like `{"f": [{"d":"Sun","c":"cloudy","h":65,"l":58}, ...]}`. HA 2024.3+ removed the weather entity's forecast attribute, so this is a template sensor that calls `weather.get_forecasts`; [docs/configuration.md](docs/configuration.md#home-assistant-forecast-sensor) has the configuration to add to Home Assistant.
 
@@ -136,6 +133,6 @@ See [docs/configuration.md](docs/configuration.md) for every option.
 
 ## License
 
-My code is offered under the [MIT License](LICENSE). The ESPHome PR in `components/epaper_spi/` should be considered to be under [ESPHome's License](https://github.com/esphome/esphome/blob/dev/LICENSE).
+My code is offered under the [MIT License](LICENSE).
 
 The manufacturer datasheets in [datasheets/](datasheets/) belong to their manufacturers and are not covered by this license; see each datasheet's `-license.txt`.

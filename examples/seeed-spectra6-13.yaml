@@ -1,8 +1,7 @@
 # Seeed EE02 (XIAO ESP32-S3) + 13.3" Spectra6 color ePaper, 1200x1600.
 #
-# Needs this repo's epaper_spi component (components/epaper_spi): ESPHome's
-# own plus the T133A01 controller from
-# https://github.com/esphome/esphome/pull/13860 and LVGL hardware rotation.
+# Uses ESPHome's native T133A01 support (epaper_spi model t133a01). ESPHome has
+# no preset for the EE02, so the panel size and pins are set here.
 #
 #   https://www.seeedstudio.com/XIAO-ePaper-DIY-Kit-EE02-for-13-3-Spectratm-6-E-Ink.html
 #   https://wiki.seeedstudio.com/getting_started_with_ee02/#resources
@@ -34,12 +33,6 @@ psram:
   mode: octal
   speed: 80MHz
 
-external_components:
-  - source:
-      type: local
-      path: ../components
-    components: [epaper_spi]
-
 packages:
   base: !include common/base.yaml
   events: !include ../packages/events.yaml
@@ -52,11 +45,25 @@ spi:
   clk_pin: GPIO7
   mosi_pin: GPIO9
 
-# cs/dc/reset/busy pins default from the model definition.
+# The controller has two chip selects, one for each half of the panel.
 display:
   - platform: epaper_spi
     id: epaper_display
-    model: Seeed-ee02-color-13.3
+    model: t133a01
+    dimensions:
+      width: 1200
+      height: 1600
+    cs_pin: GPIO44
+    cs1_pin: GPIO41
+    dc_pin: GPIO10
+    reset_pin: GPIO38
+    enable_pin: GPIO43
+    busy_pin:
+      number: GPIO4
+      inverted: true
+      mode:
+        input: true
+        pullup: true
     update_interval: never
     auto_clear_enabled: false
 

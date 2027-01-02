@@ -1,7 +1,7 @@
 # Seeed reTerminal E1004: ESP32-S3 + 13.3" Spectra6 color ePaper, 1200x1600.
 #
 # Uses ESPHome's native epaper_spi support (model Seeed-reTerminal-E1004,
-# T133A01 controller) added in ESPHome 2026.7.0; no custom component needed.
+# T133A01 controller); no custom component needed.
 #
 #   https://www.seeedstudio.com/reTerminal-E1004-p-6692.html
 #   https://wiki.seeedstudio.com/getting_started_with_reterminal_e1004/
@@ -14,7 +14,6 @@ substitutions:
 
 esphome:
   comment: "Seeed reTerminal E1004 (ESP32-S3 + 13.3\" color ePaper)"
-  min_version: 2026.7.0
   # The ePaper keeps its last image across reboots, so we do NOT force a
   # refresh at boot. events_update (on Wi-Fi connect and every 30 min)
   # decides whether the content actually changed and refreshes only when
